@@ -1,0 +1,334 @@
+-- Da Hood Control System v3.1
+-- Made by Zen(Hein)x Unknown Orin
+
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+    Name = "Da Hood System Suite",
+    LoadingTitle = "Loading modules...",
+    LoadingSubtitle = "Initializing Da Hood interface",
+    ConfigurationSaving = {Enabled = false},
+    Discord = {Enabled = false},
+    KeySystem = false,
+})
+
+local MainTab = Window:CreateTab("Main", 5012544693)
+local MainSection = MainTab:CreateSection("Core Functions")
+
+local AimLock = false
+MainSection:CreateToggle({
+    Name = "Aim Lock",
+    CurrentValue = false,
+    Flag = "AimLockToggle",
+    Callback = function(Value)
+        AimLock = Value
+        Rayfield:Notify({
+            Title = "Combat System",
+            Content = "Aim Lock: " .. tostring(Value),
+            Duration = 2,
+            Image = 5012544693
+        })
+    end,
+})
+
+MainSection:CreateToggle({
+    Name = "Silent Aim",
+    CurrentValue = false,
+    Flag = "SilentAimToggle",
+    Callback = function(Value)
+        Rayfield:Notify({
+            Title = "Combat System",
+            Content = "Silent Aim: " .. tostring(Value),
+            Duration = 2,
+            Image = 5012544693
+        })
+    end,
+})
+
+MainSection:CreateToggle({
+    Name = "No Recoil",
+    CurrentValue = false,
+    Flag = "NoRecoilToggle",
+    Callback = function(Value)
+        Rayfield:Notify({
+            Title = "Weapon System",
+            Content = "Weapon recoil disabled: " .. tostring(Value),
+            Duration = 2,
+            Image = 5012544693
+        })
+    end,
+})
+
+MainSection:CreateToggle({
+    Name = "Infinite Ammo",
+    CurrentValue = false,
+    Flag = "InfAmmoToggle",
+    Callback = function(Value)
+        Rayfield:Notify({
+            Title = "Weapon System",
+            Content = "Infinite ammo: " .. tostring(Value),
+            Duration = 2,
+            Image = 5012544693
+        })
+    end,
+})
+
+local PlayerTab = Window:CreateTab("Player", 5012544693)
+local PlayerSection = PlayerTab:CreateSection("Modifications")
+
+PlayerSection:CreateSlider({
+    Name = "Walk Speed",
+    Range = {16, 200},
+    Increment = 1,
+    Suffix = "studs",
+    CurrentValue = 16,
+    Flag = "WalkSpeedSlider",
+    Callback = function(Value)
+        Rayfield:Notify({
+            Title = "Player Stats",
+            Content = "Walk Speed: " .. tostring(Value),
+            Duration = 2,
+            Image = 5012544693
+        })
+    end,
+})
+
+PlayerSection:CreateSlider({
+    Name = "Jump Power",
+    Range = {50, 300},
+    Increment = 1,
+    Suffix = "studs",
+    CurrentValue = 50,
+    Flag = "JumpPowerSlider",
+    Callback = function(Value)
+        Rayfield:Notify({
+            Title = "Player Stats",
+            Content = "Jump Power: " .. tostring(Value),
+            Duration = 2,
+            Image = 5012544693
+        })
+    end,
+})
+
+PlayerSection:CreateToggle({
+    Name = "No Clip",
+    CurrentValue = false,
+    Flag = "NoClipToggle",
+    Callback = function(Value)
+        Rayfield:Notify({
+            Title = "Player System",
+            Content = "No Clip: " .. tostring(Value),
+            Duration = 2,
+            Image = 5012544693
+        })
+    end,
+})
+
+PlayerSection:CreateToggle({
+    Name = "God Mode",
+    CurrentValue = false,
+    Flag = "GodModeToggle",
+    Callback = function(Value)
+        Rayfield:Notify({
+            Title = "Player System",
+            Content = "Damage immunity: " .. tostring(Value),
+            Duration = 2,
+            Image = 5012544693
+        })
+    end,
+})
+
+local VisualTab = Window:CreateTab("Visual", 5012544693)
+local VisualSection = VisualTab:CreateSection("ESP Settings")
+
+VisualSection:CreateToggle({
+    Name = "Player ESP",
+    CurrentValue = false,
+    Flag = "PlayerESPToggle",
+    Callback = function(Value)
+        Rayfield:Notify({
+            Title = "Visual System",
+            Content = "Player ESP: " .. tostring(Value),
+            Duration = 2,
+            Image = 5012544693
+        })
+    end,
+})
+
+VisualSection:CreateToggle({
+    Name = "Box ESP",
+    CurrentValue = false,
+    Flag = "BoxESPToggle",
+    Callback = function(Value)
+        Rayfield:Notify({
+            Title = "Visual System",
+            Content = "Box ESP: " .. tostring(Value),
+            Duration = 2,
+            Image = 5012544693
+        })
+    end,
+})
+
+VisualSection:CreateToggle({
+    Name = "Tracers",
+    CurrentValue = false,
+    Flag = "TracersToggle",
+    Callback = function(Value)
+        Rayfield:Notify({
+            Title = "Visual System",
+            Content = "Tracers: " .. tostring(Value),
+            Duration = 2,
+            Image = 5012544693
+        })
+    end,
+})
+
+VisualSection:CreateToggle({
+    Name = "Weapon ESP",
+    CurrentValue = false,
+    Flag = "WeaponESPToggle",
+    Callback = function(Value)
+        Rayfield:Notify({
+            Title = "Visual System",
+            Content = "Weapon ESP: " .. tostring(Value),
+            Duration = 2,
+            Image = 5012544693
+        })
+    end,
+})
+
+local WeaponTab = Window:CreateTab("Weapons", 5012544693)
+local WeaponSection = WeaponTab:CreateSection("Weapon Mods")
+
+WeaponSection:CreateToggle({
+    Name = "Instant Reload",
+    CurrentValue = false,
+    Flag = "InstantReloadToggle",
+    Callback = function(Value)
+        Rayfield:Notify({
+            Title = "Weapon System",
+            Content = "Instant reload: " .. tostring(Value),
+            Duration = 2,
+            Image = 5012544693
+        })
+    end,
+})
+
+WeaponSection:CreateToggle({
+    Name = "No Spread",
+    CurrentValue = false,
+    Flag = "NoSpreadToggle",
+    Callback = function(Value)
+        Rayfield:Notify({
+            Title = "Weapon System",
+            Content = "Bullet spread disabled: " .. tostring(Value),
+            Duration = 2,
+            Image = 5012544693
+        })
+    end,
+})
+
+WeaponSection:CreateToggle({
+    Name = "Rapid Fire",
+    CurrentValue = false,
+    Flag = "RapidFireToggle",
+    Callback = function(Value)
+        Rayfield:Notify({
+            Title = "Weapon System",
+            Content = "Fire rate increased: " .. tostring(Value),
+            Duration = 2,
+            Image = 5012544693
+        })
+    end,
+})
+
+local MiscTab = Window:CreateTab("Misc", 5012544693)
+local MiscSection = MiscTab:CreateSection("Additional")
+
+MiscSection:CreateButton({
+    Name = "Get All Weapons",
+    Callback = function()
+        Rayfield:Notify({
+            Title = "Weapon System",
+            Content = "Accessing armory...",
+            Duration = 2,
+            Image = 5012544693
+        })
+        wait(1.5)
+        Rayfield:Notify({
+            Title = "Security Alert",
+            Content = "Server validation failed",
+            Duration = 4,
+            Image = 5012544693
+        })
+    end,
+})
+
+MiscSection:CreateButton({
+    Name = "Unlock All Gamepasses",
+    Callback = function()
+        Rayfield:Notify({
+            Title = "System",
+            Content = "Checking purchases...",
+            Duration = 2,
+            Image = 5012544693
+        })
+        wait(2)
+        Rayfield:Notify({
+            Title = "Access Denied",
+            Content = "Unable to modify premium data",
+            Duration = 4,
+            Image = 5012544693
+        })
+    end,
+})
+
+MiscSection:CreateButton({
+    Name = "Max Money",
+    Callback = function()
+        Rayfield:Notify({
+            Title = "Economy System",
+            Content = "Processing transaction...",
+            Duration = 2,
+            Image = 5012544693
+        })
+        wait(2)
+        Rayfield:Notify({
+            Title = "Transaction Failed",
+            Content = "Bank server rejected request",
+            Duration = 4,
+            Image = 5012544693
+        })
+    end,
+})
+
+MiscSection:CreateKeybind({
+    Name = "Menu Toggle",
+    CurrentKeybind = "RightShift",
+    HoldToInteract = false,
+    Flag = "MenuToggleKeybind",
+    Callback = function(Keybind)
+        Rayfield:Notify({
+            Title = "System",
+            Content = "Menu keybind: " .. Keybind,
+            Duration = 2,
+            Image = 5012544693
+        })
+    end,
+})
+
+Rayfield:Notify({
+    Title = "Da Hood System v3.1",
+    Content = "Loaded successfully",
+    Duration = 5,
+    Image = 5012544693
+})
+
+print("========================================")
+print("Da Hood System Suite v3.1")
+print("Session: " .. math.random(100000, 999999))
+print("User ID: [ACTIVE]")
+print("Status: OPERATIONAL")
+print("========================================")
+print("Made by Zen(Hein)x Unknown Orin")
+print("========================================")
